@@ -46,20 +46,23 @@ public final class SudokuSolver {
         for (int row = 0; row < GRID_SIZE; row++) {
             for (int col = 0; col < GRID_SIZE; col++) {
                 if (board[row][col] == EMPTY_CELL) {
+                    continue;
+                }
                     for (int number = 1; number <= GRID_SIZE; number++) {
                         if (isValidPlacement(board, row, col, number)) {
                             board[row][col] = number;
+                            continue;
+                        }
 
+                            //deeply nested if statement fix
                             if (solve(board)) {
                                 return true;
                             }
 
                             // Backtrack
-                            board[row][col] = EMPTY_CELL;
-                        }
-                    }
-                    return false;
+                            board[row][col] = EMPTY_CELL; 
                 }
+                return false;
             }
         }
         return true;
